@@ -1,0 +1,262 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --font-display: "Nunito", system-ui, -apple-system, sans-serif;
+  --font-sans: "Nunito", system-ui, -apple-system, sans-serif;
+}
+
+/* Dark, soft, painterly. Deep indigo–violet base with warm peach + magenta highlights. */
+:root {
+  --radius: 1rem;
+  --background: oklch(0.16 0.028 285);
+  --foreground: oklch(0.97 0.005 270);
+  --card: oklch(0.215 0.03 285);
+  --card-foreground: oklch(0.97 0.005 270);
+  --popover: oklch(0.22 0.03 285);
+  --popover-foreground: oklch(0.97 0.005 270);
+  --primary: oklch(0.78 0.07 260);
+  --primary-foreground: oklch(0.16 0.03 280);
+  --secondary: oklch(0.275 0.04 290);
+  --secondary-foreground: oklch(0.97 0.005 270);
+  --muted: oklch(0.255 0.03 285);
+  --muted-foreground: oklch(0.75 0.02 280);
+  --accent: oklch(0.72 0.08 260);
+  --accent-foreground: oklch(0.16 0.03 280);
+  --destructive: oklch(0.7 0.2 22);
+  --destructive-foreground: oklch(0.98 0.005 90);
+  --success: oklch(0.76 0.16 152);
+  --success-foreground: oklch(0.16 0.03 280);
+  --border: oklch(0.32 0.03 285 / 0.7);
+  --input: oklch(0.245 0.03 285);
+  --ring: oklch(0.78 0.07 260);
+
+  --gradient-aurora: radial-gradient(
+      ellipse 85% 60% at 15% -5%,
+      oklch(0.28 0.03 260 / 0.18),
+      transparent 60%
+    ),
+    radial-gradient(ellipse 70% 55% at 95% 5%, oklch(0.30 0.025 280 / 0.14), transparent 60%),
+    radial-gradient(ellipse 65% 55% at 50% 110%, oklch(0.26 0.03 250 / 0.16), transparent 65%);
+  --gradient-primary: linear-gradient(
+    135deg,
+    oklch(0.80 0.06 260),
+    oklch(0.72 0.07 230)
+  );
+  --gradient-accent: linear-gradient(
+    135deg,
+    oklch(0.76 0.07 260),
+    oklch(0.68 0.08 230)
+  );
+  --shadow-soft: 0 12px 50px -16px oklch(0 0 0 / 0.55), 0 2px 6px -2px oklch(0 0 0 / 0.35);
+  --shadow-glow: 0 0 0 1px oklch(0.80 0.07 260 / 0.3), 0 12px 36px -10px oklch(0.80 0.07 260 / 0.45);
+  --shadow-soft-glow: 0 0 0 1px oklch(0.70 0.07 260 / 0.18), 0 10px 40px -10px oklch(0.55 0.08 260 / 0.35);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+  html,
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+  body {
+    background-image: var(--gradient-aurora);
+    background-attachment: fixed;
+    min-height: 100vh;
+  }
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    letter-spacing: -0.022em;
+  }
+  ::selection {
+    background: oklch(0.78 0.07 260 / 0.35);
+  }
+}
+
+@utility surface {
+  background: color-mix(in oklch, var(--color-card) 70%, transparent);
+  backdrop-filter: blur(20px) saturate(140%);
+  border: 1px solid color-mix(in oklch, var(--color-border) 100%, transparent);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-soft);
+  transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+@utility surface-glow {
+  background: color-mix(in oklch, var(--color-card) 78%, transparent);
+  backdrop-filter: blur(24px) saturate(160%);
+  border: 1px solid color-mix(in oklch, var(--color-primary) 22%, var(--color-border));
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-soft-glow);
+}
+
+@utility hover-lift {
+  transition: transform 0.18s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+  &:hover {
+    transform: translateY(-2px);
+    border-color: color-mix(in oklch, var(--color-primary) 45%, var(--color-border));
+    box-shadow: 0 14px 40px -16px oklch(0.80 0.07 260 / 0.35), var(--shadow-soft);
+  }
+}
+
+@utility text-gradient {
+  background: var(--gradient-primary);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@utility btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.7rem 1.4rem;
+  border-radius: var(--radius-lg);
+  background: var(--gradient-primary);
+  color: var(--color-primary-foreground);
+  font-weight: 600;
+  font-size: 0.92rem;
+  transition: transform 0.15s ease, box-shadow 0.2s ease, opacity 0.15s ease;
+  box-shadow: var(--shadow-glow);
+  cursor: pointer;
+  border: none;
+  &:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 0 0 1px oklch(0.80 0.07 260 / 0.4), 0 16px 44px -10px oklch(0.80 0.07 260 / 0.55);
+  }
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+  }
+}
+
+@utility btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  padding: 0.6rem 1.1rem;
+  border-radius: var(--radius-md);
+  background: color-mix(in oklch, var(--color-secondary) 40%, transparent);
+  color: var(--color-foreground);
+  font-weight: 500;
+  font-size: 0.875rem;
+  border: 1px solid var(--color-border);
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
+  &:hover {
+    background: var(--color-secondary);
+    border-color: color-mix(in oklch, var(--color-primary) 40%, var(--color-border));
+  }
+}
+
+@utility btn-danger {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.5rem 0.9rem;
+  border-radius: var(--radius-md);
+  background: transparent;
+  color: var(--color-destructive);
+  font-size: 0.85rem;
+  border: 1px solid color-mix(in oklch, var(--color-destructive) 35%, transparent);
+  cursor: pointer;
+  transition: background 0.15s ease;
+  &:hover {
+    background: color-mix(in oklch, var(--color-destructive) 14%, transparent);
+  }
+}
+
+@utility input-field {
+  display: block;
+  width: 100%;
+  padding: 0.7rem 0.95rem;
+  border-radius: var(--radius-md);
+  background: var(--color-input);
+  color: var(--color-foreground);
+  border: 1px solid var(--color-border);
+  font-size: 0.95rem;
+  outline: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  &:focus {
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 3px color-mix(in oklch, var(--color-primary) 28%, transparent);
+  }
+}
+
+@utility chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.25rem 0.7rem;
+  border-radius: 999px;
+  background: color-mix(in oklch, var(--color-secondary) 70%, transparent);
+  color: var(--color-muted-foreground);
+  font-size: 0.74rem;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  border: 1px solid color-mix(in oklch, var(--color-border) 60%, transparent);
+}
+
+@utility chip-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.25rem 0.7rem;
+  border-radius: 999px;
+  background: color-mix(in oklch, var(--color-primary) 14%, transparent);
+  color: var(--color-primary);
+  font-size: 0.74rem;
+  font-weight: 600;
+  border: 1px solid color-mix(in oklch, var(--color-primary) 35%, transparent);
+}
+
+@utility stat-card {
+  border-radius: var(--radius-xl);
+  padding: 1.25rem 1.4rem;
+  background: linear-gradient(
+    140deg,
+    color-mix(in oklch, var(--color-card) 90%, transparent),
+    color-mix(in oklch, var(--color-card) 55%, transparent)
+  );
+  border: 1px solid var(--color-border);
+  box-shadow: var(--shadow-soft);
+}
